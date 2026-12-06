@@ -176,3 +176,30 @@ CITATION.cff               引用信息
 - 耦合性分析基于句子层统计，**未覆盖跨句与篇章层的耦合**
 - 80.1% 的全样本命中率意味着仍有约 20% 的样本落不进任何配方，
   这是**已知缺口**，处理方式是新增配方而非放宽阈值
+
+---
+
+## 如何发布新版本
+
+本项目通过 **GitHub Actions + PyPI Trusted Publishing（OIDC）** 自动发布，
+**全程不需要任何 API token**（PyPI 自 2024 年起已停用账号密码上传）。
+
+流程：
+
+1. 修改 `pyproject.toml` 中的 `version`（例如 `1.0.0` → `1.1.0`）
+2. 提交并推送到 `main`
+3. CI 依次执行：多版本测试（Python 3.9–3.13）→ 构建 → Trusted Publishing 发布
+
+> **注意**：同一版本号的分发文件**不可重复上传**。
+> 若版本号未提升，发布步骤会失败；该失败已被设为不阻塞 CI（`continue-on-error`），
+> 并给出警告提示。CI 的红灯只应来自**真实回归**。
+
+PyPI 侧的 Trusted Publisher 需预先登记：
+
+| 字段 | 值 |
+|---|---|
+| 项目名 | `coupled-metrics-gate` |
+| 仓库 | `mob19898848881-prog/01-coupled-metrics-gate` |
+| Workflow | `ci.yml` |
+| Environment | `pypi` |
+

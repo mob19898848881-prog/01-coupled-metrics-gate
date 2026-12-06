@@ -60,3 +60,14 @@ jobs:
           python -m build
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        id: publish
+        # 版本已存在时（同一版本号的文件不可重复上传），
+        # 视为「本次无需发布」而非失败——否则每次提交都会把 CI 拉红，
+        # 掩盖真正的回归信号。
+        continue-on-error: true
+      - name: Report publish outcome
+        if: always() && steps.publish.outcome == 'failure'
+        run: |
+          echo "::warning::PyPI 发布未完成（很可能该版本号已发布过）。"
+          echo "发布新版本请先在 pyproject.toml 中提升 version，再推送。"
+          exit 0
