@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run self-tests and experiments
+        run: |
+          set -e
+          echo "--- self-test ---"
+          python src/qframe.py --selftest
+          python src/calib.py --selftest
+          echo "--- experiments ---"
+          python src/exp01_loftus_palmer.py
+          python src/exp02_semantic_entropy.py
+          python src/exp03_undermerge_diagnosis.py
+          python src/coupling_montecarlo.py
+          python src/gate_comparison.py
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-py${{ matrix.python-version }}
+          path: results/
+          if-no-files-found: ignore
+
+  publish-pypi:
+    name: Publish to PyPI
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment:
+      name: pypi
+      url: https://pypi.org/p/coupled-metrics-gate
+    permissions:
+      id-token: write   # Trusted Publishing (OIDC) 所需
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build package
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
