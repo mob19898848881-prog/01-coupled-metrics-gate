@@ -1,0 +1,10 @@
+LICENSE
+README.md
+pyproject.toml
+src/coupled_metrics_gate/__init__.py
+src/coupled_metrics_gate/comparison.py
+src/coupled_metrics_gate/montecarlo.py
+src/coupled_metrics_gate.egg-info/PKG-INFO
+src/coupled_metrics_gate.egg-info/SOURCES.txt
+src/coupled_metrics_gate.egg-info/dependency_links.txt
+src/coupled_metrics_gate.egg-info/top_level.txt

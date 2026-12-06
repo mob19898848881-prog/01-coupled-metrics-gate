@@ -20,17 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Run self-tests and experiments
+      - name: Run experiments
         run: |
           set -e
-          echo "--- self-test ---"
-          python src/qframe.py --selftest
-          python src/calib.py --selftest
-          echo "--- experiments ---"
-          python src/exp01_loftus_palmer.py
-          python src/exp02_semantic_entropy.py
-          python src/exp03_undermerge_diagnosis.py
+          echo "--- coupling feasibility Monte Carlo ---"
           python src/coupling_montecarlo.py
+          echo "--- per-item vs group-recipe decision comparison ---"
           python src/gate_comparison.py
       - name: Upload results
         if: always()
@@ -49,7 +44,7 @@ jobs:
       name: pypi
       url: https://pypi.org/p/coupled-metrics-gate
     permissions:
-      id-token: write   # Trusted Publishing (OIDC) 所需
+      id-token: write   # Trusted Publishing (OIDC)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
