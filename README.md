@@ -9,6 +9,12 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](src/)
 [![Evidence: A](https://img.shields.io/badge/evidence-A%2F%E5%BC%BA-brightgreen.svg)](docs/METHOD.md)
 
+
+[![CI](https://github.com/mob19898848881-prog/01-coupled-metrics-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/mob19898848881-prog/01-coupled-metrics-gate/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/coupled-metrics-gate.svg)](https://pypi.org/project/coupled-metrics-gate/)
+
+**仓库**：<https://github.com/mob19898848881-prog/01-coupled-metrics-gate>
+**项目**：耦合指标整组判定闸门 · 本项目为 L3 可验证研究层的一部分，全部结论可被第三方独立复现。
 ---
 
 ## 1. 问题
