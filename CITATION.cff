@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "coupled-metrics-gate"
+abstract: >-
+  耦合质量指标的整组判定方法。当多个质量指标之间存在数学约束时，
+  逐项阈值判定必然失效；正确的判定单位是「指标组合」而非「单项指标」。
+  本仓库含可复现的蒙特卡洛耦合性分析、两种判定器的行为对比实验，
+  以及按单章口径从真实语料标定配方的脚本。
+type: software
+authors:
+  - name: "Li Zisheng"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-06"
+keywords:
+  - quality-gate
+  - coupled-metrics
+  - threshold-design
+  - computational-writing
+  - reproducible-research
+repository-code: "https://github.com/<ACCOUNT>/coupled-metrics-gate"
